@@ -892,7 +892,8 @@ h2 {
 .blog-sec,
 .project-sec,
 .oss-sec,
-.mail-sec {
+.mail-sec,
+.work-sec {
   position: relative;
   overflow: visible;
 }
@@ -919,6 +920,9 @@ h2 {
 .spiral-cta--down {
   top: auto;
   bottom: 0;
+}
+.work-sec .spiral-cta {
+  bottom: -36px;
 }
 .project-sec .spiral-cta {
   bottom: -80px;

@@ -1,3 +1,5 @@
+import { SpiralCta } from './SpiralCta';
+
 export function ExpItem({ e }) {
   return (
     <article className="exp rv">
@@ -26,7 +28,7 @@ export function ExperienceSection({ items, visible }) {
   const shown = items.slice(0, n);
 
   return (
-    <section id="work" className="sec" aria-labelledby="h-work">
+    <section id="work" className="sec work-sec" aria-labelledby="h-work">
       <h2 id="h-work" className="rv">
         Experience
       </h2>
@@ -35,6 +37,14 @@ export function ExperienceSection({ items, visible }) {
           <ExpItem key={e.company + e.period} e={e} />
         ))}
       </div>
+      <SpiralCta
+        to="/experience"
+        side="right"
+        point="down"
+        id="experience"
+        lead="This is just a preview."
+        action="see all experience"
+      />
     </section>
   );
 }
