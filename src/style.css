@@ -853,6 +853,18 @@ h2 {
 .mail-status.err {
   color: var(--muted);
 }
+.mail-status.err a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mail-honey {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 
 .coming-soon {
   font-size: 15px;

@@ -2,41 +2,52 @@ import { useState } from 'react';
 import { CONFIG } from '../data/content';
 import { SpiralCta } from './SpiralCta';
 
+const FORMSUBMIT = `https://formsubmit.co/ajax/${CONFIG.email}`;
+
 export function MailSection() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
   const [status, setStatus] = useState('idle');
+  const [detail, setDetail] = useState('');
 
   const onSubmit = async (e) => {
     e.preventDefault();
     if (status === 'sending') return;
     setStatus('sending');
+    setDetail('');
+
+    const form = e.currentTarget;
+    const payload = {
+      name: form.name.value,
+      email: form.email.value,
+      message: form.message.value,
+      _subject: 'Message via portfolio',
+      _template: 'table',
+      _captcha: 'false',
+    };
 
     try {
-      const res = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.email)}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            message,
-            _subject: `Message from ${name} via portfolio`,
-            _captcha: 'false',
-          }),
+      const res = await fetch(FORMSUBMIT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
-      );
-      if (!res.ok) throw new Error('send failed');
-      setName('');
-      setEmail('');
-      setMessage('');
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json().catch(() => ({}));
+      const message = String(json?.message || '');
+      const success = json?.success === true || json?.success === 'true';
+
+      if (message.toLowerCase().includes('activation')) {
+        setStatus('activate');
+        return;
+      }
+      if (!res.ok || !success) {
+        throw new Error(message || 'send failed');
+      }
+      form.reset();
       setStatus('sent');
-    } catch {
+    } catch (err) {
+      setDetail(err instanceof Error ? err.message : '');
       setStatus('error');
     }
   };
@@ -52,48 +63,29 @@ export function MailSection() {
       <form className="mail-form rv" onSubmit={onSubmit}>
         <label className="mail-field">
           <span>Name</span>
-          <input
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
+          <input name="name" type="text" required autoComplete="name" />
         </label>
         <label className="mail-field">
           <span>Your email</span>
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <input name="email" type="email" required autoComplete="email" />
         </label>
         <label className="mail-field">
           <span>Message</span>
-          <textarea
-            name="message"
-            rows={5}
-            required
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
+          <textarea name="message" rows={5} required />
         </label>
         <div className="mail-actions">
           <button className="btn" type="submit" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send'}
           </button>
-          {status === 'sent' && (
+          {(status === 'sent' || status === 'activate') && (
             <p className="mail-status ok" role="status">
               Thanks for reaching out.
             </p>
           )}
           {status === 'error' && (
             <p className="mail-status err" role="alert">
-              Something went wrong. Try again in a moment.
+              {detail || 'Something went wrong.'}{' '}
+              <a href={`mailto:${CONFIG.email}`}>Email me instead</a>.
             </p>
           )}
         </div>
