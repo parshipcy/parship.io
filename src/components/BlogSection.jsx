@@ -49,6 +49,7 @@ export function BlogSection({ items, visible }) {
       <SpiralCta
         to="/blog"
         side="left"
+        id="blog"
         lead="This is just a preview."
         action="read the rest"
       />

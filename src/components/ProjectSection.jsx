@@ -38,6 +38,7 @@ export function ProjectSection({ items, visible }) {
       <SpiralCta
         to="/projects"
         side="right"
+        id="projects"
         lead="This is just a preview."
         action="see all projects"
       />

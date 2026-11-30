@@ -4,6 +4,7 @@ import {
   contributionsToWeeks,
   useGitHubContributions,
 } from '../hooks/useGitHubContributions';
+import { SpiralCta } from './SpiralCta';
 
 export function OpenSourceSection() {
   const username = CONFIG.githubUsername;
@@ -13,7 +14,7 @@ export function OpenSourceSection() {
   const profileUrl = `https://github.com/${username}`;
 
   return (
-    <section id="opensource" className="sec" aria-labelledby="h-oss">
+    <section id="opensource" className="sec oss-sec" aria-labelledby="h-oss">
       <h2 id="h-oss" className="rv">
         Open Source
       </h2>
@@ -45,17 +46,9 @@ export function OpenSourceSection() {
         )}
       </div>
 
-      <a
-        className="oss-graph rv"
-        href={profileUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`View ${username} on GitHub`}
-      >
+      <div className="oss-graph rv">
         {error ? (
-          <p className="oss-fallback muted">
-            Could not load the graph. View activity on GitHub →
-          </p>
+          <p className="oss-fallback muted">Could not load the graph.</p>
         ) : weeks.length ? (
           <>
             <div
@@ -90,7 +83,14 @@ export function OpenSourceSection() {
             Loading contribution graph…
           </p>
         )}
-      </a>
+      </div>
+      <SpiralCta
+        href={profileUrl}
+        side="left"
+        id="oss"
+        lead="The graph is only a snapshot."
+        action="visit my GitHub"
+      />
     </section>
   );
 }

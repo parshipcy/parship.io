@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 
-export function SpiralCta({ to, side = 'left', lead, action }) {
-  const markerId = `spiral-head-${side}`;
-  return (
-    <Link className={`spiral-cta spiral-cta--${side} rv`} to={to}>
+export function SpiralCta({ to, href, side = 'left', id, lead, action }) {
+  const markerId = `spiral-head-${id || side}`;
+  const className = `spiral-cta spiral-cta--${side} rv`;
+  const body = (
+    <>
       <span className="spiral-cta-text">
         {lead}
         <br />
@@ -39,6 +40,25 @@ export function SpiralCta({ to, side = 'left', lead, action }) {
           markerEnd={`url(#${markerId})`}
         />
       </svg>
+    </>
+  );
+
+  if (href) {
+    return (
+      <a
+        className={className}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return (
+    <Link className={className} to={to}>
+      {body}
     </Link>
   );
 }

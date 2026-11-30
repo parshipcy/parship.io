@@ -730,10 +730,6 @@ h2 {
   border-radius: 12px;
   overflow: hidden;
   background: var(--bg2);
-  transition: border-color var(--fast);
-}
-.oss-graph:hover {
-  border-color: var(--muted);
 }
 .oss-fallback {
   padding: 28px 16px;
@@ -894,7 +890,8 @@ h2 {
 }
 
 .blog-sec,
-.project-sec {
+.project-sec,
+.oss-sec {
   position: relative;
   overflow: visible;
 }
