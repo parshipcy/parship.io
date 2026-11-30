@@ -1,5 +1,4 @@
 import linuxFoundationLogo from '../assets/The Linux Foundation.png';
-import resumePdf from '../assets/Parship-Resume.pdf';
 
 const DISCORD_ID = '1320056783334539305';
 
@@ -15,8 +14,8 @@ export const CONFIG = {
     by: '- Alan Watts',
   },
   githubUsername: 'parshipcy',
-  resumePdf,
-  resumeFileName: 'Parship-Resume.pdf',
+  resumeUrl:
+    'https://drive.google.com/file/d/1z1M_U7eO0KBqjcc6IK5aBjQcTtzgjqWB/view?usp=sharing',
   socials: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/parshipcy' },
     {

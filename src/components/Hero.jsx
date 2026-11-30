@@ -3,8 +3,8 @@ import floatingCatGif from '../assets/floating-cat.gif';
 import { CONFIG } from '../data/content';
 import { useLanyardListening } from '../hooks/useLanyardListening';
 import { Avatar } from './Avatar';
-import { Icon } from './Icon';
 import { SocialLink } from './SocialLinks';
+import { SpiralCta } from './SpiralCta';
 
 export function Hero() {
   const { live, track } = useLanyardListening(CONFIG.discordId);
@@ -49,16 +49,13 @@ export function Hero() {
           <SocialLink key={s.id} social={s} />
         ))}
       </div>
-      <div className="resume-dl stg">
-        <a
-          className="btn resume-dl-btn"
-          href={CONFIG.resumePdf}
-          download={CONFIG.resumeFileName}
-        >
-          <Icon name="download" className="resume-dl-icon" />
-          <span className="resume-dl-label">Resume</span>
-        </a>
-      </div>
+      <SpiralCta
+        href={CONFIG.resumeUrl}
+        side="left"
+        id="resume"
+        lead="Need my resume?"
+        action="view it"
+      />
     </section>
   );
 }

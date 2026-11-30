@@ -391,7 +391,7 @@ kbd {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
-.hero > :not(.hero-bg) {
+.hero > :not(.hero-bg):not(.spiral-cta) {
   position: relative;
   z-index: 1;
 }
@@ -507,25 +507,6 @@ h1 {
 .socials a:hover {
   color: var(--text);
   transform: translateY(-2px);
-}
-.resume-dl {
-  margin-top: 14px;
-}
-.resume-dl-btn {
-  gap: 7px;
-  padding-left: 10px;
-}
-.resume-dl-icon {
-  flex: none;
-  font-size: 16px;
-  color: var(--muted);
-  transition: color var(--fast);
-}
-.resume-dl-btn:hover .resume-dl-icon {
-  color: var(--accent);
-}
-.resume-dl-label {
-  letter-spacing: -0.01em;
 }
 .stg {
   opacity: 0;
@@ -889,6 +870,11 @@ h2 {
   margin-top: 28px;
 }
 
+.hero .spiral-cta {
+  position: absolute;
+  top: 50px;
+  z-index: 1;
+}
 .blog-sec,
 .project-sec,
 .oss-sec,
