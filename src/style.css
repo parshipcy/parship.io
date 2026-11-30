@@ -26,6 +26,7 @@
   --dotted-dot: color-mix(in srgb, var(--muted) 78%, var(--border));
   --dotted-dot-length: 6px;
   --dotted-step: 14px;
+  --sec-gap: 56px;
   --contrib-0: #1a1a1a;
   --contrib-1: color-mix(in srgb, var(--ok) 28%, var(--bg2));
   --contrib-2: color-mix(in srgb, var(--ok) 48%, var(--bg2));
@@ -363,7 +364,7 @@ kbd {
 .hero {
   position: relative;
   isolation: isolate;
-  padding: 48px 0 5px;
+  padding: 48px 0 0;
   overflow: visible;
 }
 .hero-bg {
@@ -533,7 +534,7 @@ h1 {
 
 /* Sections */
 .sec {
-  margin-top: 56px;
+  margin-top: var(--sec-gap);
 }
 h2 {
   font-size: 24px;
@@ -1161,7 +1162,7 @@ h2 {
 /* quote */
 .quote {
   position: relative;
-  margin: 80px 0 50px;
+  margin: var(--sec-gap) 0;
   padding: 26px 28px;
   border: 1px solid var(--border);
   border-radius: 14px;
