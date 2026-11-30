@@ -36,7 +36,7 @@ export function BlogSection({ items, visible }) {
   }
 
   return (
-    <section id="blog" className="sec" aria-labelledby="h-blog">
+    <section id="blog" className="sec blog-sec" aria-labelledby="h-blog">
       <h2 id="h-blog" className="rv">
         Blogs
       </h2>
@@ -45,11 +45,46 @@ export function BlogSection({ items, visible }) {
           <BlogPostRow key={post.slug} post={post} />
         ))}
       </div>
-      <div className="center">
-        <Link className="btn rv" to="/blog">
-          Show all blogs
-        </Link>
-      </div>
+      <Link className="blog-spiral-cta rv" to="/blog">
+        <span className="blog-spiral-text">
+          This is just a preview.
+          <br />
+          <span className="blog-spiral-em">read the rest</span>
+        </span>
+        <svg
+          className="blog-spiral-svg"
+          viewBox="0 0 260 130"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <marker
+              id="blog-spiral-head"
+              markerWidth="14"
+              markerHeight="14"
+              refX="11"
+              refY="7"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path
+                d="M1.2 1.4 12.6 7 1.2 12.6Z"
+                fill="currentColor"
+              />
+            </marker>
+          </defs>
+          <path
+            className="blog-spiral-path"
+            d="M258 78
+               C 216 94 186 110 166 104
+               C 148 98 154 82 172 84
+               C 190 86 184 108 162 110
+               C 132 112 98 96 70 64
+               C 54 46 44 26 36 8"
+            markerEnd="url(#blog-spiral-head)"
+          />
+        </svg>
+      </Link>
     </section>
   );
 }
