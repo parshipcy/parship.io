@@ -887,6 +887,42 @@ h2 {
   margin: 28px 0 12px;
   letter-spacing: -0.02em;
 }
+.blog-h2 {
+  font-size: 22px;
+  margin-top: 40px;
+}
+.blog-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 20px;
+}
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.blog-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 0 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.blog-table td {
+  padding: 8px 16px 8px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.blog-table tr:last-child td {
+  border-bottom: none;
+}
+.blog-table a {
+  color: var(--accent);
+  font-family: var(--serif-m);
+  font-size: 13px;
+  white-space: nowrap;
+}
 .blog-p {
   margin-bottom: 14px;
   line-height: 1.65;

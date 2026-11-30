@@ -1,3 +1,47 @@
+function Cell({ cell }) {
+  if (cell == null) return null;
+  if (typeof cell === 'string' || typeof cell === 'number') return cell;
+  if (cell.href) {
+    return (
+      <a href={cell.href} target="_blank" rel="noopener noreferrer">
+        {cell.text}
+      </a>
+    );
+  }
+  return cell.text ?? null;
+}
+
+function ListItem({ item }) {
+  if (typeof item === 'string') return <li>{item}</li>;
+  if (item.html) {
+    return <li dangerouslySetInnerHTML={{ __html: item.html }} />;
+  }
+  if (item.href && !item.lead) {
+    return (
+      <li>
+        <a href={item.href} target="_blank" rel="noopener noreferrer">
+          {item.text}
+        </a>
+      </li>
+    );
+  }
+  return (
+    <li>
+      {item.lead ? <strong>{item.lead}</strong> : null}
+      {item.lead && item.text ? ' ' : null}
+      {item.text}
+      {item.href ? (
+        <>
+          {' '}
+          <a href={item.href} target="_blank" rel="noopener noreferrer">
+            {item.linkLabel || item.href}
+          </a>
+        </>
+      ) : null}
+    </li>
+  );
+}
+
 function Block({ block }) {
   switch (block.type) {
     case 'meta':
@@ -11,18 +55,25 @@ function Block({ block }) {
                   {row.text}
                 </a>
               ) : null}
+              {row.text && !row.href && !row.links ? row.text : null}
               {row.links?.map((link, i) => (
-                <span key={link.href}>
-                  {i > 0 ? ' & ' : null}
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.text}
-                  </a>
+                <span key={link.href || link.text}>
+                  {i > 0 ? ' and ' : null}
+                  {link.href ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.text}
+                    </a>
+                  ) : (
+                    link.text
+                  )}
                 </span>
               ))}
             </p>
           ))}
         </div>
       );
+    case 'h2':
+      return <h2 className="blog-h blog-h2 rv">{block.text}</h2>;
     case 'h3':
       return <h3 className="blog-h rv">{block.text}</h3>;
     case 'p':
@@ -38,26 +89,43 @@ function Block({ block }) {
     case 'ol':
       return (
         <ol className="blog-list rv">
-          {block.items.map((item) => (
-            <li key={typeof item === 'string' ? item : item.text}>{item}</li>
+          {block.items.map((item, i) => (
+            <ListItem key={i} item={item} />
           ))}
         </ol>
       );
     case 'ul':
       return (
         <ul className="blog-list rv">
-          {block.items.map((item) =>
-            typeof item === 'string' ? (
-              <li key={item}>{item}</li>
-            ) : (
-              <li key={item.href}>
-                <a href={item.href} target="_blank" rel="noopener noreferrer">
-                  {item.text}
-                </a>
-              </li>
-            ),
-          )}
+          {block.items.map((item, i) => (
+            <ListItem key={i} item={item} />
+          ))}
         </ul>
+      );
+    case 'table':
+      return (
+        <div className="blog-table-wrap rv">
+          <table className="blog-table">
+            <thead>
+              <tr>
+                {block.headers.map((header) => (
+                  <th key={header}>{header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, i) => (
+                <tr key={i}>
+                  {row.map((cell, j) => (
+                    <td key={j}>
+                      <Cell cell={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     case 'note':
       return (
