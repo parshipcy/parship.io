@@ -206,9 +206,11 @@ svg.icon-filled {
 .nav::after {
   content: '';
   position: absolute;
-  right: var(--site-bounds-gutter);
   bottom: 0;
-  left: var(--site-bounds-gutter);
+  left: 50%;
+  width: 100vw;
+  max-width: 100%;
+  transform: translateX(-50%);
   height: 1px;
   background-image: repeating-linear-gradient(
     to right,
@@ -1095,8 +1097,10 @@ figcaption {
   content: '';
   position: absolute;
   top: 0;
-  right: var(--site-bounds-gutter);
-  left: var(--site-bounds-gutter);
+  left: 50%;
+  width: 100vw;
+  max-width: 100%;
+  transform: translateX(-50%);
   height: 1px;
   z-index: 0;
   background-image: repeating-linear-gradient(
