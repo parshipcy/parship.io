@@ -21,12 +21,6 @@ function buildCommands(navigate, pathname, search) {
   return [
     { label: 'Home', icon: 'home', group: 'navigate', run: go('home') },
     { label: 'Work', icon: 'link', group: 'navigate', run: go('work') },
-    {
-      label: 'Open Source',
-      icon: 'github',
-      group: 'navigate',
-      run: go('opensource'),
-    },
     { label: 'Projects', icon: 'link', group: 'navigate', run: go('projects') },
     { label: 'Blog', icon: 'link', group: 'navigate', run: go('blog') },
     { label: 'Mail', icon: 'mail', group: 'navigate', run: go('mail') },

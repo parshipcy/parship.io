@@ -7,10 +7,8 @@ import { toggleTheme } from '../utils/themeTransition';
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'work', label: 'Work' },
-  { id: 'opensource', label: 'Open Source' },
   { id: 'projects', label: 'Projects' },
   { id: 'blog', label: 'Blog' },
-  { id: 'mail', label: 'Mail' },
 ];
 
 export function Nav({ onPaletteOpen }) {

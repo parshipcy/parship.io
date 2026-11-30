@@ -6,10 +6,8 @@ import { SocialLink } from './SocialLinks';
 const FOOT_SECTIONS = [
   ['Home', 'home'],
   ['Work', 'work'],
-  ['Open Source', 'opensource'],
   ['Projects', 'projects'],
   ['Blog', 'blog'],
-  ['Mail', 'mail'],
 ];
 
 export function Footer() {
