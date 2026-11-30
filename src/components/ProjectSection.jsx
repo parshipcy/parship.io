@@ -1,22 +1,48 @@
 import { Icon } from './Icon';
 import { SpiralCta } from './SpiralCta';
 
-export function ProjectCard({ item }) {
-  const external = item.url.startsWith('http');
+export function ProjectItem({ item, showDetails = false }) {
   return (
-    <article className="card rv">
-      <div>
-        <h3>{item.title}</h3>
-        <p>{item.description}</p>
+    <article className="exp proj rv">
+      <div className="exp-main">
+        <div className="exp-body">
+          <h3>
+            {item.title}
+            {item.url ? (
+              <a
+                className="proj-gh"
+                href={item.url}
+                aria-label={`${item.title} on GitHub`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="github" />
+              </a>
+            ) : null}
+          </h3>
+          {item.description ? <p className="desc">{item.description}</p> : null}
+          {showDetails && item.highlights?.length ? (
+            <ul className="exp-highlights">
+              {item.highlights.map((line, i) => (
+                <li key={line}>
+                  {i === 0 ? (
+                    <>
+                      <span className="proj-tech-label">Technologies used:</span>
+                      {` ${line}`}
+                    </>
+                  ) : (
+                    line
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+        <div className="meta">
+          {item.period ? <div>{item.period}</div> : null}
+          {item.kind ? <div>{item.kind}</div> : null}
+        </div>
       </div>
-      <a
-        className="card-link"
-        href={item.url}
-        aria-label={`${item.title} on GitHub`}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        <Icon name="github" className="card-icon" />
-      </a>
     </article>
   );
 }
@@ -30,9 +56,9 @@ export function ProjectSection({ items, visible }) {
       <h2 id="h-projects" className="rv">
         Projects
       </h2>
-      <div className="cards">
+      <div className="proj-list">
         {shown.map((item) => (
-          <ProjectCard key={item.title} item={item} />
+          <ProjectItem key={item.title} item={item} />
         ))}
       </div>
       <SpiralCta
@@ -41,7 +67,7 @@ export function ProjectSection({ items, visible }) {
         point="down"
         id="projects"
         lead="This is just a preview."
-        action="see all projects"
+        action="see all info"
       />
     </section>
   );

@@ -621,6 +621,32 @@ h2 {
   align-items: center;
   flex-wrap: wrap;
 }
+.proj-gh {
+  display: inline-flex;
+  color: var(--muted);
+  line-height: 0;
+  transition: color var(--fast);
+}
+.proj-gh svg {
+  width: 16px;
+  height: 16px;
+}
+.proj-gh:hover {
+  color: var(--text);
+}
+.proj-tech-label {
+  color: var(--text);
+}
+.proj-list {
+  display: grid;
+  gap: 12px;
+}
+.proj {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card);
+}
 .exp .program,
 .exp .role,
 .exp .desc {
@@ -640,6 +666,9 @@ h2 {
 .exp-drop-link:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.exp-drop-link + .exp-drop-link {
+  margin-left: 14px;
 }
 .exp-highlights {
   margin-top: 8px;

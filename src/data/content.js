@@ -72,12 +72,28 @@ export const PROJECTS = [
   {
     title: 'PaperLite',
     description: 'A lightweight real-time collaborative document editor.',
+    period: '2026',
+    kind: 'Personal',
     url: 'https://github.com/parshipcy/paperlite',
+    highlights: [
+      'React, Socket.IO, MongoDB',
+      'Real-time multi-user editing over Socket.IO with Quill.',
+      'Shareable document links so anyone with the URL can edit.',
+      'Auto-save to MongoDB and PDF export.',
+    ],
   },
   {
     title: 'Secure API',
     description: 'An Express REST API with JWT auth and RBAC.',
+    period: '2026',
+    kind: 'Personal',
     url: 'https://github.com/parshipcy/secure-api',
+    highlights: [
+      'Express, TypeScript, JWT',
+      'Cookie-based JWT sessions for signup, login, and logout.',
+      'Role-based access for admin, creator, and visitor.',
+      'Protected book routes for add, update, and delete.',
+    ],
   },
 ];
 

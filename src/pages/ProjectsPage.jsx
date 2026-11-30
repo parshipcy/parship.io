@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Layout } from '../components/Layout';
-import { ProjectCard } from '../components/ProjectSection';
+import { ProjectItem } from '../components/ProjectSection';
 import { CONFIG, PROJECTS } from '../data/content';
 import { usePageObservers } from '../hooks/usePageObservers';
 
@@ -16,7 +16,7 @@ export function ProjectsPage() {
 
   return (
     <Layout>
-      <main className="wrap page" ref={mainRef}>
+      <main className="wrap page page-spread" ref={mainRef}>
         <header className="page-head rv">
           <Link className="page-back" to="/" preventScrollReset>
             <Icon name="arrowLeft" />
@@ -24,9 +24,9 @@ export function ProjectsPage() {
           </Link>
           <h1 className="page-title">Projects</h1>
         </header>
-        <div className="cards">
+        <div className="proj-list">
           {PROJECTS.map((item) => (
-            <ProjectCard key={item.title} item={item} />
+            <ProjectItem key={item.title} item={item} showDetails />
           ))}
         </div>
       </main>
