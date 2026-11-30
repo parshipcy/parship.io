@@ -52,12 +52,14 @@ export function SpiralCta({
   );
 
   if (href) {
+    const external = !href.startsWith('mailto:');
     return (
       <a
         className={className}
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(external
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
       >
         {body}
       </a>

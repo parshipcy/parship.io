@@ -891,7 +891,8 @@ h2 {
 
 .blog-sec,
 .project-sec,
-.oss-sec {
+.oss-sec,
+.mail-sec {
   position: relative;
   overflow: visible;
 }
@@ -921,6 +922,9 @@ h2 {
 }
 .project-sec .spiral-cta {
   bottom: -80px;
+}
+.mail-sec .spiral-cta {
+  bottom: 50px;
 }
 .spiral-cta:hover {
   color: var(--text);

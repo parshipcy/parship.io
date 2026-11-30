@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CONFIG } from '../data/content';
+import { SpiralCta } from './SpiralCta';
 
 export function MailSection() {
   const [name, setName] = useState('');
@@ -41,7 +42,7 @@ export function MailSection() {
   };
 
   return (
-    <section id="mail" className="sec" aria-labelledby="h-mail">
+    <section id="mail" className="sec mail-sec" aria-labelledby="h-mail">
       <h2 id="h-mail" className="rv">
         Mail
       </h2>
@@ -97,6 +98,14 @@ export function MailSection() {
           )}
         </div>
       </form>
+      <SpiralCta
+        href={`mailto:${CONFIG.email}`}
+        side="right"
+        point="down"
+        id="mail"
+        lead="Want to attach a file?"
+        action="open mail"
+      />
     </section>
   );
 }
