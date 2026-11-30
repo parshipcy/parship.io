@@ -23,8 +23,9 @@
   --content-max: 720px;
   --site-bounds-gutter: max(16px, 22.5vw);
   --hero-bg-gutter: max(20px, 23vw);
-  --dotted-dot: color-mix(in srgb, var(--muted) 42%, var(--text));
-  --dotted-step: 9px;
+  --dotted-dot: color-mix(in srgb, var(--muted) 78%, var(--border));
+  --dotted-dot-length: 6px;
+  --dotted-step: 14px;
   --contrib-0: #1a1a1a;
   --contrib-1: color-mix(in srgb, var(--ok) 28%, var(--bg2));
   --contrib-2: color-mix(in srgb, var(--ok) 48%, var(--bg2));
@@ -43,7 +44,7 @@
   --ok: #14803c;
   --okbg: #e2f5e9;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-  --dotted-dot: color-mix(in srgb, var(--muted) 50%, var(--text));
+  --dotted-dot: color-mix(in srgb, var(--muted) 70%, var(--border));
 }
 * {
   box-sizing: border-box;
@@ -115,12 +116,13 @@ svg.icon-filled {
   position: fixed;
   width: 1px;
   border: none;
-  background-image: radial-gradient(
-    circle at center,
-    var(--dotted-dot) 0.72px,
-    transparent 0.78px
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--dotted-dot) 0,
+    var(--dotted-dot) var(--dotted-dot-length),
+    transparent var(--dotted-dot-length),
+    transparent var(--dotted-step)
   );
-  background-size: 1px var(--dotted-step);
   background-repeat: repeat-y;
   background-position: center top;
   pointer-events: none;
@@ -208,12 +210,13 @@ svg.icon-filled {
   bottom: 0;
   left: var(--site-bounds-gutter);
   height: 1px;
-  background-image: radial-gradient(
-    circle at center,
-    var(--dotted-dot) 0.72px,
-    transparent 0.78px
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--dotted-dot) 0,
+    var(--dotted-dot) var(--dotted-dot-length),
+    transparent var(--dotted-dot-length),
+    transparent var(--dotted-step)
   );
-  background-size: var(--dotted-step) 1px;
   background-repeat: repeat-x;
   background-position: left bottom;
   pointer-events: none;
@@ -1096,12 +1099,13 @@ figcaption {
   left: var(--site-bounds-gutter);
   height: 1px;
   z-index: 0;
-  background-image: radial-gradient(
-    circle at center,
-    var(--dotted-dot) 0.72px,
-    transparent 0.78px
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--dotted-dot) 0,
+    var(--dotted-dot) var(--dotted-dot-length),
+    transparent var(--dotted-dot-length),
+    transparent var(--dotted-step)
   );
-  background-size: var(--dotted-step) 1px;
   background-repeat: repeat-x;
   background-position: left top;
   pointer-events: none;
