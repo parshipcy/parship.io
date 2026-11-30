@@ -1,40 +1,16 @@
 import { CONFIG } from '../data/content';
-import { useHomeSectionNav } from '../hooks/useHomeSectionNav';
-import { sectionHref } from '../utils/homeSectionNav';
 import { SocialLink } from './SocialLinks';
 
-const FOOT_SECTIONS = [
-  ['Home', 'home'],
-  ['Work', 'work'],
-  ['Projects', 'projects'],
-  ['Blog', 'blog'],
-];
-
 export function Footer() {
-  const goSection = useHomeSectionNav();
-
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="foot-cols">
-          <ul className="foot-links">
-            {FOOT_SECTIONS.map(([t, id]) => (
-              <li key={t}>
-                <a href={sectionHref(id)} onClick={(e) => goSection(e, id)}>
-                  {t}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="foot-soc">
-            {CONFIG.socials.map((s) => (
-              <SocialLink key={s.id} social={s} />
-            ))}
-          </div>
+        <div className="foot-soc">
+          {CONFIG.socials.map((s) => (
+            <SocialLink key={s.id} social={s} />
+          ))}
         </div>
-        <p className="copy-line">
-          &copy; {new Date().getFullYear()} {CONFIG.name}. All rights reserved.
-        </p>
+        <p className="copy-line">made with love by parship</p>
       </div>
     </footer>
   );

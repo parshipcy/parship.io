@@ -24,7 +24,7 @@ export function HomePage() {
     <Layout>
       <main className="wrap" ref={mainRef}>
         <Hero />
-        <ExperienceSection items={EXPERIENCE} visible={VISIBLE.experience} />
+        <ExperienceSection items={EXPERIENCE} />
         <OpenSourceSection />
         <ProjectSection items={PROJECTS} visible={VISIBLE.projects} />
         <BlogSection items={BLOGS} visible={VISIBLE.blog} />

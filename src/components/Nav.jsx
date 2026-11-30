@@ -6,7 +6,7 @@ import { toggleTheme } from '../utils/themeTransition';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'blog', label: 'Blog' },
 ];

@@ -83,4 +83,4 @@ export const PROJECTS = [
 
 export { BLOGS } from './blogs';
 
-export const VISIBLE = { experience: 3, blog: 2, projects: 2 };
+export const VISIBLE = { blog: 2, projects: 2 };

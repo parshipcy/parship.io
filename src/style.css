@@ -1218,7 +1218,7 @@ figcaption {
 }
 .foot-cols {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   gap: 20px 24px;
   flex-wrap: wrap;
@@ -1243,6 +1243,7 @@ figcaption {
 .foot-soc {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
 }
 .foot-soc a {
@@ -1259,11 +1260,12 @@ figcaption {
   transform: translateY(-2px);
 }
 .copy-line {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  text-align: center;
   color: var(--muted);
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
 }
 
 /* palette */

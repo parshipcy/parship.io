@@ -56,17 +56,14 @@ export function ExpItem({ e, showDetails = false }) {
   );
 }
 
-export function ExperienceSection({ items, visible }) {
-  const n = visible ?? items.length;
-  const shown = items.slice(0, n);
-
+export function ExperienceSection({ items }) {
   return (
     <section id="work" className="sec work-sec" aria-labelledby="h-work">
       <h2 id="h-work" className="rv">
         Experience
       </h2>
       <div>
-        {shown.map((e) => (
+        {items.map((e) => (
           <ExpItem key={e.company + e.period} e={e} />
         ))}
       </div>
