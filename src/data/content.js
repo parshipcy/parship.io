@@ -37,17 +37,34 @@ export const EXPERIENCE = [
     logo: linuxFoundationLogo,
     program: 'LFX Mentorship Term 3, 2026',
     role: 'Mentor',
-    period: 'Sep 2026 - Present',
+    period: 'Sep 2026 – Nov 2026',
     location: 'Remote',
-    current: true,
+    url: 'https://mentorship.linuxfoundation.org/programs/36d66a45-bf3f-4bd2-8032-438436557e11',
+    highlights: [
+      'Mentored the OTel-native query migration, covering v3/OTLP validation, parsing, and native trace loading.',
+      'Reviewed PRs consolidating callers around JaegerClient.',
+      'Reviewed PRs for migrating Redux to Zustand and TanStack Query.',
+    ],
   },
   {
     company: 'The Linux Foundation',
     logo: linuxFoundationLogo,
     program: 'LFX Mentorship Term 1, 2026',
     role: 'Mentee',
-    period: 'Mar 2026 - May 2026',
+    period: 'Mar 2026 – May 2026',
     location: 'Remote',
+    url: 'https://mentorship.linuxfoundation.org/programs/d13df7c9-06d3-4589-bef8-c13e5c79c2a2',
+    highlights: [
+      'Migrated Jaeger UI from React Router v5 to v7, removing history, redux-first-history, and v5 compatibility layer.',
+      'Replaced Redux URL synchronization with useLocation and useNavigate.',
+      'Migrated legacy React class components to functional components using hooks.',
+      'Contributed to migrating client-side state from Redux to Zustand and server state to TanStack Query.',
+      'Shipped opt-in Jaeger AI frontend on @ag-ui/client+assistant-ui, avoiding ∼5.2× JS bundle increase from CopilotKit.',
+      {
+        href: 'https://gist.github.com/parshipcy/0788ac6cb91fbac89115f283056ebad3',
+        linkLabel: 'Final report',
+      },
+    ],
   },
 ];
 

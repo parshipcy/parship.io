@@ -1,23 +1,56 @@
 import { SpiralCta } from './SpiralCta';
 
-export function ExpItem({ e }) {
+export function ExpItem({ e, showDetails = false }) {
   return (
     <article className="exp rv">
-      {e.logo ? (
-        <img className="exp-logo" src={e.logo} alt="" width={40} height={40} />
-      ) : null}
-      <div className="exp-body">
-        <h3>
-          {e.company}
-          {e.current && <span className="badge">Working</span>}
-        </h3>
-        {e.program ? <p className="program">{e.program}</p> : null}
-        <p className="role">{e.role}</p>
-        {e.description ? <p className="desc">{e.description}</p> : null}
-      </div>
-      <div className="meta">
-        <div>{e.period}</div>
-        <div>{e.location}</div>
+      <div className="exp-main">
+        {e.logo ? (
+          <img className="exp-logo" src={e.logo} alt="" width={40} height={40} />
+        ) : null}
+        <div className="exp-body">
+          <h3>{e.company}</h3>
+          {e.program ? <p className="program">{e.program}</p> : null}
+          <p className="role">{e.role}</p>
+          {e.description ? <p className="desc">{e.description}</p> : null}
+          {showDetails && e.url ? (
+            <a
+              className="exp-drop-link"
+              href={e.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View program
+            </a>
+          ) : null}
+          {showDetails && e.highlights?.length ? (
+            <ul className="exp-highlights">
+              {e.highlights.map((item) => {
+                if (typeof item === 'string') {
+                  return <li key={item}>{item}</li>;
+                }
+                return (
+                  <li key={item.href || item.text}>
+                    {item.text ? `${item.text} ` : null}
+                    {item.href ? (
+                      <a
+                        className="exp-hl-link"
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.linkLabel || 'Link'}
+                      </a>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </div>
+        <div className="meta">
+          <div>{e.period}</div>
+          <div>{e.location}</div>
+        </div>
       </div>
     </article>
   );
@@ -42,8 +75,8 @@ export function ExperienceSection({ items, visible }) {
         side="right"
         point="down"
         id="experience"
-        lead="This is just a preview."
-        action="see all experience"
+        lead="This is just a preview"
+        action="see all info"
       />
     </section>
   );

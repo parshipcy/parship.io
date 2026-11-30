@@ -586,10 +586,15 @@ h2 {
 /* experience */
 .exp {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0;
+}
+.exp-main {
+  display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
-  padding: 14px 0;
 }
 .exp-logo {
   width: 40px;
@@ -626,6 +631,16 @@ h2 {
   margin-top: 2px;
   color: var(--text);
 }
+.exp-drop-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 13.5px;
+}
+.exp-drop-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .exp-highlights {
   margin-top: 8px;
   display: grid;
@@ -643,6 +658,14 @@ h2 {
   position: absolute;
   left: 0;
   color: var(--muted);
+}
+.exp-hl-link {
+  color: var(--accent);
+  font-size: 13.5px;
+}
+.exp-hl-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .exp .meta {
   text-align: right;
@@ -1357,7 +1380,7 @@ html.palette-open .skip {
     width: 68px;
     height: 68px;
   }
-  .exp,
+  .exp-main,
   .post {
     flex-direction: column;
     align-items: flex-start;
@@ -1391,6 +1414,25 @@ html.palette-open .skip {
 /* Standalone pages */
 .page {
   padding: 32px 0 56px;
+}
+.wrap.page-spread {
+  max-width: min(
+    920px,
+    calc(100vw - 2 * var(--site-bounds-gutter) - 120px)
+  );
+  width: 100%;
+}
+.exp-list {
+  width: 100%;
+}
+.exp-list .exp {
+  width: 100%;
+}
+.page .exp-body {
+  flex: 1 1 auto;
+}
+.page .exp .meta {
+  margin-left: auto;
 }
 .page-head {
   margin-bottom: 28px;

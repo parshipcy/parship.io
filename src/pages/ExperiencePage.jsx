@@ -16,7 +16,7 @@ export function ExperiencePage() {
 
   return (
     <Layout>
-      <main className="wrap page" ref={mainRef}>
+      <main className="wrap page page-spread" ref={mainRef}>
         <header className="page-head rv">
           <Link className="btn page-back" to="/">
             <Icon name="arrowLeft" />
@@ -26,7 +26,7 @@ export function ExperiencePage() {
         </header>
         <div>
           {EXPERIENCE.map((e) => (
-            <ExpItem key={e.company + e.period} e={e} />
+            <ExpItem key={e.company + e.period} e={e} showDetails />
           ))}
         </div>
       </main>
