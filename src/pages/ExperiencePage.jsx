@@ -18,7 +18,7 @@ export function ExperiencePage() {
     <Layout>
       <main className="wrap page page-spread" ref={mainRef}>
         <header className="page-head rv">
-          <Link className="btn page-back" to="/">
+          <Link className="page-back" to="/">
             <Icon name="arrowLeft" />
             Back home
           </Link>

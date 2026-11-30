@@ -28,7 +28,7 @@ export function BlogPostPage() {
     <Layout>
       <main className="wrap page" ref={mainRef}>
         <header className="page-head rv">
-          <Link className="btn page-back" to="/blog">
+          <Link className="page-back" to="/blog">
             <Icon name="arrowLeft" />
             All blogs
           </Link>

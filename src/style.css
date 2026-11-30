@@ -1442,8 +1442,29 @@ html.palette-open .skip {
 .page-back {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 20px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color var(--fast);
+}
+.page-back svg {
+  width: 0.85em;
+  height: 0.85em;
+  transition: transform 0.22s var(--ease);
+}
+.page-back:hover {
+  color: var(--text);
+  background: none;
+  border: none;
+}
+.page-back:hover svg {
+  transform: translateX(-3px);
 }
 .page-title {
   font-size: 24px;
