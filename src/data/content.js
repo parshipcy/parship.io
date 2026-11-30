@@ -70,6 +70,19 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
   {
+    title: 'dotcheck',
+    description: 'A CLI tool for validating environment configurations.',
+    period: '2026',
+    kind: 'Personal',
+    url: 'https://github.com/parshipcy/dotcheck',
+    highlights: [
+      'TypeScript, Node.js, Vitest',
+      'Checks that a project .env matches .env.example before CI.',
+      'Reports missing, empty, and unused keys without printing values.',
+      'Optional keys, --strict mode, and a non-zero exit for GitHub Actions.',
+    ],
+  },
+  {
     title: 'PaperLite',
     description: 'A lightweight real-time collaborative document editor.',
     period: '2026',
@@ -93,6 +106,19 @@ export const PROJECTS = [
       'Cookie-based JWT sessions for signup, login, and logout.',
       'Role-based access for admin, creator, and visitor.',
       'Protected book routes for add, update, and delete.',
+    ],
+  },
+  {
+    title: 'MergeBot',
+    description: 'Tracks your merged PRs.',
+    period: '2026',
+    kind: 'Personal',
+    url: 'https://github.com/parshipcy/mergebot',
+    highlights: [
+      'JavaScript, GitHub Actions, Octokit',
+      'Watches configured repos for merged PRs.',
+      'Opens update PRs on a mergelog repo for a public contribution log.',
+      'Runs as a GitHub Action with a fine-grained PAT.',
     ],
   },
 ];
