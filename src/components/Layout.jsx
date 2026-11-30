@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useScrollToTop } from '../hooks/useScrollToTop';
 import { CommandPalette, useModKeyLabel } from './CommandPalette';
 import { CursorGhost } from './CursorGhost';
 import { Footer } from './Footer';
@@ -7,6 +8,7 @@ import { Nav } from './Nav';
 export function Layout({ children }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   useModKeyLabel();
+  useScrollToTop();
 
   return (
     <>

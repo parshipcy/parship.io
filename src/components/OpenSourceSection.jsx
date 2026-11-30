@@ -11,7 +11,6 @@ export function OpenSourceSection() {
   const { data, error } = useGitHubContributions(username);
   const weeks = contributionsToWeeks(data?.contributions);
   const stats = contributionStats(data?.contributions, data?.total?.lastYear);
-  const profileUrl = `https://github.com/${username}`;
 
   return (
     <section id="opensource" className="sec oss-sec" aria-labelledby="h-oss">
@@ -85,11 +84,11 @@ export function OpenSourceSection() {
         )}
       </div>
       <SpiralCta
-        href={profileUrl}
+        to="/opensource"
         side="left"
         id="oss"
-        lead="The graph is only a snapshot."
-        action="visit my GitHub"
+        lead="There's more than the graph."
+        action="see my PRs"
       />
     </section>
   );

@@ -6,19 +6,27 @@ export function usePageObservers(mainRef) {
     const main = mainRef.current;
     if (!main) return;
 
-    const rv = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
-    );
+    const innerPage = main.classList.contains('page');
+    const rv = innerPage
+      ? null
+      : new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
 
     main.querySelectorAll('.rv').forEach((el) => {
+      if (innerPage) {
+        el.style.setProperty('--d', '0ms');
+        el.classList.add('in');
+        return;
+      }
       const sibs = el.parentElement.querySelectorAll(':scope > .rv');
       el.style.setProperty(
         '--d',
@@ -42,7 +50,7 @@ export function usePageObservers(mainRef) {
     syncActiveNavFromScroll(main);
 
     return () => {
-      rv.disconnect();
+      rv?.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };

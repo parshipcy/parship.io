@@ -11,7 +11,8 @@ export const HOME_SECTION_IDS = new Set([
 ]);
 
 export const HOME_SECTION_PATH_REDIRECTS = [...HOME_SECTION_IDS].filter(
-  (id) => id !== 'home' && id !== 'blog' && id !== 'projects',
+  (id) =>
+    id !== 'home' && id !== 'blog' && id !== 'projects' && id !== 'opensource',
 );
 
 export function sectionToLocation(id) {
