@@ -1,6 +1,7 @@
 import { Icon } from './Icon';
+import { SpiralCta } from './SpiralCta';
 
-function ProjectCard({ item }) {
+export function ProjectCard({ item }) {
   const external = item.url.startsWith('http');
   return (
     <article className="card rv">
@@ -20,17 +21,26 @@ function ProjectCard({ item }) {
   );
 }
 
-export function ProjectSection({ items }) {
+export function ProjectSection({ items, visible }) {
+  const n = visible ?? items.length;
+  const shown = items.slice(0, n);
+
   return (
-    <section id="projects" className="sec" aria-labelledby="h-projects">
+    <section id="projects" className="sec project-sec" aria-labelledby="h-projects">
       <h2 id="h-projects" className="rv">
         Projects
       </h2>
       <div className="cards">
-        {items.map((item) => (
+        {shown.map((item) => (
           <ProjectCard key={item.title} item={item} />
         ))}
       </div>
+      <SpiralCta
+        to="/projects"
+        side="right"
+        lead="This is just a preview."
+        action="see all projects"
+      />
     </section>
   );
 }

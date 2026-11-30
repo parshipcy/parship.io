@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { HomePage } from './pages/HomePage';
+import { ProjectsPage } from './pages/ProjectsPage';
 import { HOME_SECTION_PATH_REDIRECTS } from './utils/homeSectionNav';
 import './style.css';
 
@@ -17,6 +18,7 @@ export default function App() {
             element={<Navigate to={`/?section=${id}`} replace />}
           />
         ))}
+        <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
       </Routes>
