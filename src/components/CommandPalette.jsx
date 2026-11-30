@@ -84,6 +84,11 @@ export function CommandPalette({ open, onOpen, onClose }) {
   );
 
   useEffect(() => {
+    document.documentElement.classList.toggle('palette-open', open);
+    return () => document.documentElement.classList.remove('palette-open');
+  }, [open]);
+
+  useEffect(() => {
     if (!open) {
       setShow(false);
       return;

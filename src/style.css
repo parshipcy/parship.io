@@ -1244,6 +1244,18 @@ figcaption {
 }
 
 /* palette */
+html.palette-open .site-shell,
+html.palette-open .site-bounds,
+html.palette-open .cursor-ghost,
+html.palette-open .skip {
+  filter: blur(12px);
+  pointer-events: none;
+}
+.site-shell,
+.site-bounds,
+.cursor-ghost {
+  transition: filter 0.2s var(--ease);
+}
 .pal {
   position: fixed;
   inset: 0;
@@ -1251,8 +1263,7 @@ figcaption {
   display: grid;
   place-items: start center;
   padding: 14vh 16px 16px;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(3px);
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
   opacity: 0;
   transition: opacity 0.2s var(--ease);
 }
