@@ -1,8 +1,16 @@
 import { Link } from 'react-router-dom';
 
-export function SpiralCta({ to, href, side = 'left', id, lead, action }) {
+export function SpiralCta({
+  to,
+  href,
+  side = 'left',
+  point = 'up',
+  id,
+  lead,
+  action,
+}) {
   const markerId = `spiral-head-${id || side}`;
-  const className = `spiral-cta spiral-cta--${side} rv`;
+  const className = `spiral-cta spiral-cta--${side} spiral-cta--${point} rv`;
   const body = (
     <>
       <span className="spiral-cta-text">

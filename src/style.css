@@ -915,6 +915,13 @@ h2 {
   align-items: flex-end;
   text-align: right;
 }
+.spiral-cta--down {
+  top: auto;
+  bottom: 0;
+}
+.project-sec .spiral-cta {
+  bottom: -80px;
+}
 .spiral-cta:hover {
   color: var(--text);
 }
@@ -935,6 +942,14 @@ h2 {
 .spiral-cta--right .spiral-cta-svg {
   margin-right: -6px;
   transform: scaleX(-1);
+}
+.spiral-cta--down .spiral-cta-svg {
+  order: -1;
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+.spiral-cta--right.spiral-cta--down .spiral-cta-svg {
+  transform: scaleX(-1) scaleY(-1);
 }
 .spiral-cta-path {
   fill: none;
