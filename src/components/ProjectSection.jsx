@@ -66,8 +66,8 @@ export function ProjectSection({ items, visible }) {
         side="right"
         point="down"
         id="projects"
-        lead="This is just a preview."
-        action="see all info"
+        lead="This is just a preview"
+        action="see all projects"
       />
     </section>
   );
