@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { saveHomeScroll } from '../utils/homeScroll';
 
 export function SpiralCta({
   to,
@@ -67,7 +68,12 @@ export function SpiralCta({
   }
 
   return (
-    <Link className={className} to={to}>
+    <Link
+      className={className}
+      to={to}
+      preventScrollReset
+      onClick={() => saveHomeScroll()}
+    >
       {body}
     </Link>
   );

@@ -1,13 +1,28 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+import { savedHomeScroll } from '../utils/homeScroll';
 import { syncActiveNavFromScroll } from '../utils/navActive';
 
+function shouldSkipReveal(main) {
+  return main.classList.contains('page') || savedHomeScroll() > 50;
+}
+
 export function usePageObservers(mainRef) {
+  useLayoutEffect(() => {
+    const main = mainRef.current;
+    if (!main || !shouldSkipReveal(main)) return;
+    main.querySelectorAll('.rv').forEach((el) => {
+      el.style.setProperty('--d', '0ms');
+      el.classList.add('in');
+    });
+  }, [mainRef]);
+
   useEffect(() => {
     const main = mainRef.current;
     if (!main) return;
 
     const innerPage = main.classList.contains('page');
-    const rv = innerPage
+    const skipReveal = innerPage || savedHomeScroll() > 50;
+    const rv = skipReveal
       ? null
       : new IntersectionObserver(
           (entries, obs) => {
@@ -22,7 +37,7 @@ export function usePageObservers(mainRef) {
         );
 
     main.querySelectorAll('.rv').forEach((el) => {
-      if (innerPage) {
+      if (skipReveal) {
         el.style.setProperty('--d', '0ms');
         el.classList.add('in');
         return;

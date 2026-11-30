@@ -18,7 +18,7 @@ export function ProjectsPage() {
     <Layout>
       <main className="wrap page" ref={mainRef}>
         <header className="page-head rv">
-          <Link className="page-back" to="/">
+          <Link className="page-back" to="/" preventScrollReset>
             <Icon name="arrowLeft" />
             Back home
           </Link>

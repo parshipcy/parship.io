@@ -8,6 +8,7 @@ import { OpenSourceSection } from '../components/OpenSourceSection';
 import { ProjectSection } from '../components/ProjectSection';
 import snowfallGif from '../assets/snowfall.gif';
 import { BLOGS, CONFIG, EXPERIENCE, PROJECTS, VISIBLE } from '../data/content';
+import { useHomeScrollRestore } from '../hooks/useHomeScrollRestore';
 import { usePageObservers } from '../hooks/usePageObservers';
 import { useScrollToFromLocation } from '../hooks/useScrollToFromLocation';
 
@@ -15,6 +16,7 @@ export function HomePage() {
   const mainRef = useRef(null);
   usePageObservers(mainRef);
   useScrollToFromLocation();
+  useHomeScrollRestore();
 
   useEffect(() => {
     document.title = `${CONFIG.name} · ${CONFIG.headline}`;
