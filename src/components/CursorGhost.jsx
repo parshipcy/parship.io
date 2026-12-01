@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { reduced } from '../utils/motion';
 
-const FOLLOW = 0.035;
-const MAX_SPEED = 2.1;
+const FOLLOW = 0.016;
+const MAX_SPEED = 0.85;
 const EDGE_PAD = 6;
 const MARGIN_X = 12;
 const MARGIN_Y = 10;
-const IDLE_SLEEP_MS = 2000;
-const ARRIVE_DIST = 11;
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
@@ -48,13 +46,9 @@ export function CursorGhost() {
     let x = targetX;
     let y = targetY;
     let facing = 1;
-    let sleeping = false;
-    let arriveIdleSince = null;
     let raf = 0;
 
     const onMove = (e) => {
-      sleeping = false;
-      arriveIdleSince = null;
       const p = clampPoint(e.clientX, e.clientY);
       targetX = p.x;
       targetY = p.y;
@@ -70,34 +64,21 @@ export function CursorGhost() {
     };
 
     const tick = () => {
-      let dist = 0;
-      if (!sleeping) {
-        let dx = (targetX - x) * FOLLOW;
-        let dy = (targetY - y) * FOLLOW;
-        dist = Math.hypot(dx, dy);
-        if (dist > MAX_SPEED) {
-          dx = (dx / dist) * MAX_SPEED;
-          dy = (dy / dist) * MAX_SPEED;
-        }
-        x += dx;
-        y += dy;
-        const p = clampPoint(x, y);
-        x = p.x;
-        y = p.y;
-        if (Math.abs(targetX - x) > 2) facing = targetX >= x ? 1 : -1;
-
-        const distToTarget = Math.hypot(targetX - x, targetY - y);
-        if (distToTarget >= ARRIVE_DIST) {
-          arriveIdleSince = null;
-        } else if (arriveIdleSince === null) {
-          arriveIdleSince = Date.now();
-        } else if (Date.now() - arriveIdleSince >= IDLE_SLEEP_MS) {
-          sleeping = true;
-        }
+      let dx = (targetX - x) * FOLLOW;
+      let dy = (targetY - y) * FOLLOW;
+      let dist = Math.hypot(dx, dy);
+      if (dist > MAX_SPEED) {
+        dx = (dx / dist) * MAX_SPEED;
+        dy = (dy / dist) * MAX_SPEED;
       }
+      x += dx;
+      y += dy;
+      const p = clampPoint(x, y);
+      x = p.x;
+      y = p.y;
+      if (Math.abs(targetX - x) > 2) facing = targetX >= x ? 1 : -1;
 
-      el.classList.toggle('is-sleeping', sleeping);
-      el.classList.toggle('is-running', !sleeping && dist > 0.35);
+      el.classList.toggle('is-running', dist > 0.35);
       el.classList.toggle('is-facing-left', facing < 0);
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       el.style.setProperty('--ghost-dir', String(facing));
@@ -118,11 +99,6 @@ export function CursorGhost() {
 
   return (
     <div className="cursor-ghost" ref={ghostRef} hidden aria-hidden="true">
-      <span className="cursor-ghost-zzz">
-        <span className="cursor-ghost-z">z</span>
-        <span className="cursor-ghost-z">z</span>
-        <span className="cursor-ghost-z">z</span>
-      </span>
       <svg viewBox="0 0 32 36" fill="currentColor">
         <g className="cursor-ghost-body">
           <path d="M16 3c7.2 0 13 5.6 13 13.2V26c0 0-2.4-2.4-4.3-2.4S21.4 26 19.4 26 16 23.6 16 23.6 13.6 26 11.6 26s-3.4-2.4-5.3-2.4S2 26 2 26V16.2C2 8.6 8.8 3 16 3Z" />
@@ -142,10 +118,6 @@ export function CursorGhost() {
           />
           <circle className="cursor-ghost-pupil" cx="12" cy="15.8" r="1" />
           <circle className="cursor-ghost-pupil" cx="21.6" cy="15.8" r="1" />
-          <g className="cursor-ghost-sleep-eyes">
-            <path d="M8.8 15.6h5" />
-            <path d="M18.2 15.6h5" />
-          </g>
           <g className="cursor-ghost-legs">
             <ellipse
               className="cursor-ghost-leg"
