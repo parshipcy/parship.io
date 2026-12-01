@@ -370,7 +370,7 @@ kbd {
 .hero-bg {
   position: absolute;
   top: 0;
-  bottom: 0;
+  bottom: -88px;
   left: calc(var(--hero-bg-gutter) - (100vw - 100%) / 2);
   width: calc(100vw - 2 * var(--hero-bg-gutter));
   z-index: 0;
@@ -379,7 +379,7 @@ kbd {
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.55) 55%,
+    rgba(0, 0, 0, 0.55) 68%,
     transparent 100%
   );
 }
