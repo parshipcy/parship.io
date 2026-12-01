@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { ErrorPage } from './ErrorPage';
 import { BlogContent } from '../components/BlogContent';
 import { Icon } from '../components/Icon';
 import { Layout } from '../components/Layout';
@@ -14,7 +15,7 @@ export function BlogPostPage() {
   usePageObservers(mainRef);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <ErrorPage />;
   }
 
   return (
