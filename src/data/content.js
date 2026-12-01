@@ -98,7 +98,7 @@ export const PROJECTS = [
   {
     title: 'secure-api',
     description: 'An Express REST API with JWT auth and RBAC.',
-    period: '2026',
+    period: '2025',
     kind: 'Personal',
     url: 'https://github.com/parshipcy/secure-api',
     highlights: [
@@ -107,20 +107,7 @@ export const PROJECTS = [
       'Role-based access for admin, creator, and visitor.',
       'Protected book routes for add, update, and delete.',
     ],
-  },
-  {
-    title: 'mergebot',
-    description: 'Tracks your merged PRs.',
-    period: '2026',
-    kind: 'Personal',
-    url: 'https://github.com/parshipcy/mergebot',
-    highlights: [
-      'JavaScript, GitHub Actions, Octokit',
-      'Watches configured repos for merged PRs.',
-      'Opens update PRs on a mergelog repo for a public contribution log.',
-      'Runs as a GitHub Action with a fine-grained PAT.',
-    ],
-  },
+  }
 ];
 
 export { BLOGS } from './blogs';
