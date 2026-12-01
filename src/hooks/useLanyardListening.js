@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { asTrack, pickTrack, trackFromKv } from '../utils/lanyardTrack';
 
-const MUSIC_NAMES =
-  /cider|apple music|itunes|spotify|youtube music|soundcloud|tidal|deezer|amazon music|pandora/i;
+const SHARED_URLS = [
+  'https://raw.githubusercontent.com/parshipcy/parship.io/main/public/last-played.json',
+  '/last-played.json',
+];
 
 function cacheKey(id) {
   return `lanyard-last-track:${id}`;
@@ -10,7 +13,7 @@ function cacheKey(id) {
 function readCache(id) {
   try {
     const raw = localStorage.getItem(cacheKey(id));
-    return raw ? JSON.parse(raw) : null;
+    return asTrack(raw ? JSON.parse(raw) : null);
   } catch {
     return null;
   }
@@ -24,32 +27,18 @@ function writeCache(id, track) {
   }
 }
 
-function fromActivity(activity) {
-  const song = activity.details || activity.assets?.large_text;
-  if (!song) return null;
-  const artist = activity.state || '';
-  return { song, artist, source: activity.name || 'Music' };
-}
-
-function pickTrack(data) {
-  if (data.spotify?.song) {
-    return {
-      song: data.spotify.song,
-      artist: data.spotify.artist || '',
-      source: 'Spotify',
-    };
+async function readShared() {
+  for (const url of SHARED_URLS) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const track = asTrack(await res.json());
+      if (track) return track;
+    } catch {
+      /* try next source */
+    }
   }
-
-  const activities = Array.isArray(data.activities) ? data.activities : [];
-  const listening = activities.find(
-    (a) => a.type === 2 && (a.details || a.state),
-  );
-  if (listening) return fromActivity(listening);
-
-  const named = activities.find(
-    (a) => MUSIC_NAMES.test(a.name || '') && (a.details || a.state),
-  );
-  return named ? fromActivity(named) : null;
+  return null;
 }
 
 export function useLanyardListening(discordId) {
@@ -67,7 +56,7 @@ export function useLanyardListening(discordId) {
         const res = await fetch(
           `https://api.lanyard.rest/v1/users/${discordId}`,
         );
-        if (!res.ok) return;
+        if (!res.ok) throw new Error('lanyard');
         const json = await res.json();
         if (cancelled || !json?.success) return;
 
@@ -78,10 +67,16 @@ export function useLanyardListening(discordId) {
           return;
         }
 
-        setState({ live: false, track: readCache(discordId) });
+        const shared =
+          trackFromKv(json.data.kv) || (await readShared()) || readCache(discordId);
+        if (!cancelled) {
+          if (shared) writeCache(discordId, shared);
+          setState({ live: false, track: shared });
+        }
       } catch {
         if (!cancelled) {
-          setState({ live: false, track: readCache(discordId) });
+          const shared = (await readShared()) || readCache(discordId);
+          setState({ live: false, track: shared });
         }
       }
     };
