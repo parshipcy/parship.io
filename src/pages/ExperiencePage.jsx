@@ -1,18 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ExpItem } from '../components/ExperienceSection';
 import { Icon } from '../components/Icon';
 import { Layout } from '../components/Layout';
-import { CONFIG, EXPERIENCE } from '../data/content';
+import { EXPERIENCE } from '../data/content';
 import { usePageObservers } from '../hooks/usePageObservers';
 
 export function ExperiencePage() {
   const mainRef = useRef(null);
   usePageObservers(mainRef);
-
-  useEffect(() => {
-    document.title = `Experience · ${CONFIG.name}`;
-  }, []);
 
   return (
     <Layout>

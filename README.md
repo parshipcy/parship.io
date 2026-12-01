@@ -1,4 +1,4 @@
-Portfolio: work, open source, projects, blogs, and a ghost that follows your cursor.
+Portfolio: experience, opensource, projects, blogs, and a ghost that follows your cursor.
 
 **Want to run locally?**
 

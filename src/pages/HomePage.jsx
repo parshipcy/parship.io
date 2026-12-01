@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { BlogSection } from '../components/BlogSection';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { Hero } from '../components/Hero';
@@ -17,10 +17,6 @@ export function HomePage() {
   usePageObservers(mainRef);
   useScrollToFromLocation();
   useHomeScrollRestore();
-
-  useEffect(() => {
-    document.title = `${CONFIG.name} · ${CONFIG.headline}`;
-  }, []);
 
   return (
     <Layout>

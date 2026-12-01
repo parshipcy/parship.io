@@ -83,7 +83,7 @@ export const PROJECTS = [
     ],
   },
   {
-    title: 'PaperLite',
+    title: 'paperlite',
     description: 'A lightweight real-time collaborative document editor.',
     period: '2026',
     kind: 'Personal',
@@ -96,7 +96,7 @@ export const PROJECTS = [
     ],
   },
   {
-    title: 'Secure API',
+    title: 'secure-api',
     description: 'An Express REST API with JWT auth and RBAC.',
     period: '2026',
     kind: 'Personal',
@@ -109,7 +109,7 @@ export const PROJECTS = [
     ],
   },
   {
-    title: 'MergeBot',
+    title: 'mergebot',
     description: 'Tracks your merged PRs.',
     period: '2026',
     kind: 'Personal',

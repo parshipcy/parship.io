@@ -1,19 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { BlogPostRow } from '../components/BlogSection';
 import { Icon } from '../components/Icon';
 import { Layout } from '../components/Layout';
 import { BLOGS } from '../data/blogs';
-import { CONFIG } from '../data/content';
 import { usePageObservers } from '../hooks/usePageObservers';
 
 export function BlogPage() {
   const mainRef = useRef(null);
   usePageObservers(mainRef);
-
-  useEffect(() => {
-    document.title = `Blog · ${CONFIG.name}`;
-  }, []);
 
   return (
     <Layout>
