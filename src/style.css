@@ -804,10 +804,6 @@ h2 {
   background: var(--contrib-4);
 }
 
-.mail-lead {
-  margin-bottom: 16px;
-  font-size: 14px;
-}
 .mail-form {
   display: grid;
   gap: 14px;

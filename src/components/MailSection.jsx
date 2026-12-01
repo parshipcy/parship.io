@@ -57,9 +57,6 @@ export function MailSection() {
       <h2 id="h-mail" className="rv">
         Mail
       </h2>
-      <p className="muted rv mail-lead">
-        Send a message directly - I&apos;ll get it in my inbox.
-      </p>
       <form className="mail-form rv" onSubmit={onSubmit}>
         <label className="mail-field">
           <span>Name</span>
