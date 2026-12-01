@@ -10,5 +10,3 @@ npm run dev
 ```bash
 npm run build   # output -> dist/
 ```
-
-No env vars required.

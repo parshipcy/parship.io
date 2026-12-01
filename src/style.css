@@ -1436,12 +1436,58 @@ html.palette-open .skip {
   .spiral-cta {
     display: none;
   }
+  .wrap.page-spread {
+    max-width: 100%;
+  }
 }
 
-/* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  :root {
+    --site-bounds-gutter: 16px;
+    --hero-bg-gutter: 16px;
+  }
   .wrap {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+  .oss-graph,
+  .oss-repo,
+  .blog-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .contrib-graph {
+    min-width: 560px;
+    overflow: visible;
+  }
+  .oss-pr-table,
+  .blog-table {
+    min-width: 420px;
+  }
+  .pal {
+    padding: 10vh 12px 12px;
+  }
+  .error-page {
+    min-height: calc(100vh - var(--nav-h) - 160px);
+    padding: 32px 0 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-in {
+    gap: 8px;
+  }
+  .nav-links {
+    gap: 0;
+  }
+  .nav-links a {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+  .keys {
+    display: none;
+  }
+  .kbd-btn {
+    padding: 5px 10px;
   }
   .hero {
     padding-top: 32px;
@@ -1456,34 +1502,87 @@ html.palette-open .skip {
     width: 80px;
     height: 80px;
   }
+  h1 {
+    font-size: 24px;
+  }
+  h2,
+  .page-title {
+    font-size: 22px;
+  }
+  .intro {
+    margin-top: 22px;
+  }
   .exp-main,
   .post {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
   }
-  .exp .meta {
+  .exp .meta,
+  .page .exp .meta {
     text-align: left;
+    margin-left: 0;
   }
   .read {
     margin-top: 4px;
   }
-  .keys {
-    display: none;
+  .proj {
+    padding: 14px 14px;
   }
-  .kbd-btn {
-    padding: 5px 10px;
-  }
-  .nav-links a {
-    padding: 6px 8px;
+  .mail-field input,
+  .mail-field textarea {
+    font-size: 16px;
   }
   .foot-cols {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
   }
+  .quote-visual {
+    height: 120px;
+  }
   .quote-body {
     padding: 22px 18px;
+  }
+  .qmark {
+    font-size: 140px;
+    bottom: -44px;
+    left: 10px;
+  }
+  .page {
+    padding: 24px 0 40px;
+  }
+  .oss-repo-title {
+    grid-template-columns: 32px 1fr;
+    column-gap: 10px;
+    font-size: 16px;
+  }
+  .oss-repo-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .error-glitch {
+    font-size: clamp(72px, 28vw, 120px);
+  }
+  .error-lead {
+    font-size: 18px;
+  }
+  .footer {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-links a {
+    padding: 6px 6px;
+    font-size: 13px;
+  }
+  .avatar {
+    width: 72px;
+    height: 72px;
+  }
+  .hero-top {
+    gap: 14px;
   }
 }
 
