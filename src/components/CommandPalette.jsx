@@ -37,6 +37,12 @@ function buildCommands(navigate, pathname, search) {
       run: social('linkedin'),
     },
     {
+      label: 'X',
+      icon: 'x',
+      group: 'connect',
+      run: social('x'),
+    },
+    {
       label: 'Discord',
       icon: 'discord',
       group: 'connect',

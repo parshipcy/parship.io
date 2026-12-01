@@ -23,6 +23,7 @@ export const CONFIG = {
       label: 'LinkedIn',
       url: 'https://linkedin.com/in/parshipcy',
     },
+    { id: 'x', label: 'X', url: 'https://x.com/parshipcy' },
     {
       id: 'discord',
       label: 'Discord',
