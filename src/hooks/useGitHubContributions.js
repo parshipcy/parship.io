@@ -68,33 +68,3 @@ export function contributionsToWeeks(contributions) {
   }
   return weeks;
 }
-
-export function contributionStats(contributions, totalLastYear) {
-  if (!contributions?.length) {
-    return { total: totalLastYear ?? 0, currentStreak: 0, longestStreak: 0 };
-  }
-
-  let longest = 0;
-  let run = 0;
-  for (const day of contributions) {
-    if (day.count > 0) {
-      run += 1;
-      longest = Math.max(longest, run);
-    } else {
-      run = 0;
-    }
-  }
-
-  let current = 0;
-  for (let i = contributions.length - 1; i >= 0; i--) {
-    if (contributions[i].count > 0) current += 1;
-    else if (current > 0) break;
-  }
-
-  const total =
-    typeof totalLastYear === 'number'
-      ? totalLastYear
-      : contributions.reduce((sum, d) => sum + d.count, 0);
-
-  return { total, currentStreak: current, longestStreak: longest };
-}

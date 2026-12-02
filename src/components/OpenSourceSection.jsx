@@ -1,16 +1,23 @@
 import { CONFIG } from '../data/content';
+import { OSS_REPOS } from '../data/opensource';
 import {
-  contributionStats,
   contributionsToWeeks,
   useGitHubContributions,
 } from '../hooks/useGitHubContributions';
 import { SpiralCta } from './SpiralCta';
 
+function mergedPrCount(org) {
+  return org.prs.filter((item) => item.kind !== 'issue').length;
+}
+
 export function OpenSourceSection() {
   const username = CONFIG.githubUsername;
   const { data, error } = useGitHubContributions(username);
   const weeks = contributionsToWeeks(data?.contributions);
-  const stats = contributionStats(data?.contributions, data?.total?.lastYear);
+  const total =
+    data?.total?.lastYear ??
+    data?.contributions?.reduce((sum, d) => sum + d.count, 0) ??
+    0;
 
   return (
     <section id="opensource" className="sec oss-sec" aria-labelledby="h-oss">
@@ -18,63 +25,60 @@ export function OpenSourceSection() {
         Open Source
       </h2>
 
-      <div className="oss-overview rv">
-        {data ? (
-          <dl className="oss-stats">
-            <div>
-              <dt>Last year</dt>
-              <dd>{stats.total.toLocaleString()} contributions</dd>
-            </div>
-            <div>
-              <dt>Current streak</dt>
-              <dd>
-                {stats.currentStreak} day
-                {stats.currentStreak === 1 ? '' : 's'}
-              </dd>
-            </div>
-            <div>
-              <dt>Longest streak</dt>
-              <dd>
-                {stats.longestStreak} day
-                {stats.longestStreak === 1 ? '' : 's'}
-              </dd>
-            </div>
-          </dl>
-        ) : (
-          <p className="muted oss-lead">Loading activity overview…</p>
-        )}
-      </div>
-
       <div className="oss-graph rv">
         {error ? (
           <p className="oss-fallback muted">Could not load the graph.</p>
         ) : weeks.length ? (
           <>
             <div
-              className="contrib-graph"
+              className="contrib-graph-wrap"
               role="img"
-              aria-label={`GitHub contribution calendar for ${username}`}
+              aria-label={`${total.toLocaleString()} GitHub contributions in the last year for ${username}`}
             >
-              {weeks.map((week, weekIndex) => (
-                <div className="contrib-week" key={weekIndex}>
-                  {week.map((day) => (
-                    <span
-                      key={day.date}
-                      className={`contrib-day level-${day.level}`}
-                      title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
-                    />
-                  ))}
-                </div>
-              ))}
+              <div className="contrib-graph">
+                {weeks.map((week, weekIndex) => (
+                  <div className="contrib-week" key={weekIndex}>
+                    {week.map((day) => (
+                      <span
+                        key={day.date}
+                        className={`contrib-day level-${day.level}`}
+                        title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="contrib-legend" aria-hidden="true">
-              <span>Less</span>
-              <span className="contrib-day level-0" />
-              <span className="contrib-day level-1" />
-              <span className="contrib-day level-2" />
-              <span className="contrib-day level-3" />
-              <span className="contrib-day level-4" />
-              <span>More</span>
+            <div className="contrib-foot">
+              <p className="contrib-total">
+                {total.toLocaleString()} contributions in the last year
+              </p>
+              <div className="contrib-orgs">
+                {OSS_REPOS.map((org) => {
+                  const merged = mergedPrCount(org);
+                  const owner = org.repo.split('/')[0];
+                  return (
+                    <a
+                      key={org.repo}
+                      className="contrib-org"
+                      href={org.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${org.name}, @${owner}, ${merged} merged pull request${merged === 1 ? '' : 's'}`}
+                    >
+                      <img
+                        className={org.logoCrop ? 'is-crop' : undefined}
+                        src={org.logo}
+                        alt=""
+                      />
+                      <span className="contrib-org-tip">
+                        @{owner} · {merged} merged PR
+                        {merged === 1 ? '' : 's'}
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </>
         ) : (
