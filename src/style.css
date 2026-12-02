@@ -905,16 +905,20 @@ h2 {
 .mail-field input,
 .mail-field textarea {
   width: 100%;
-  padding: 11px 12px;
+  padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg2);
   color: var(--text);
   font: inherit;
   font-size: 15px;
+  line-height: 1.35;
   resize: vertical;
   min-height: 0;
   transition: border-color var(--fast);
+}
+.mail-field textarea {
+  min-height: 72px;
 }
 .mail-field input:focus,
 .mail-field textarea:focus {
@@ -1057,7 +1061,6 @@ h2 {
 .blog-sec,
 .project-sec,
 .oss-sec,
-.mail-sec,
 .work-sec {
   position: relative;
   overflow: visible;
@@ -1091,9 +1094,6 @@ h2 {
 }
 .project-sec .spiral-cta {
   bottom: -80px;
-}
-.mail-sec .spiral-cta {
-  bottom: 50px;
 }
 .oss-sec .spiral-cta {
   top: -50px;

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { CONFIG } from '../data/content';
-import { SpiralCta } from './SpiralCta';
 
 const FORMSUBMIT = `https://formsubmit.co/ajax/${CONFIG.email}`;
 
@@ -68,7 +67,7 @@ export function MailSection() {
         </label>
         <label className="mail-field">
           <span>Message</span>
-          <textarea name="message" rows={5} required />
+          <textarea name="message" rows={3} required />
         </label>
         <div className="mail-actions">
           <button className="btn" type="submit" disabled={status === 'sending'}>
@@ -87,14 +86,6 @@ export function MailSection() {
           )}
         </div>
       </form>
-      <SpiralCta
-        href={`mailto:${CONFIG.email}`}
-        side="right"
-        point="down"
-        id="mail"
-        lead="Want to attach a file?"
-        action="open mail"
-      />
     </section>
   );
 }
