@@ -5,6 +5,7 @@ import { ErrorPage } from './pages/ErrorPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { HomePage } from './pages/HomePage';
 import { OssPage } from './pages/OssPage';
+import { ProjectPage } from './pages/ProjectPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ResumePage } from './pages/ResumePage';
 import { HOME_SECTION_PATH_REDIRECTS } from './utils/homeSectionNav';
@@ -25,6 +26,8 @@ export default function App() {
         <Route path="/opensource" element={<OssPage />} />
         <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/project" element={<Navigate to="/projects" replace />} />
+        <Route path="/project/:slug" element={<ProjectPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/resume" element={<ResumePage />} />

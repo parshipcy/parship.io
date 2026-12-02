@@ -78,7 +78,7 @@ export function ExperienceSection({ items }) {
         point="down"
         id="experience"
         lead="This is just a preview"
-        action="see all experience"
+        action="see all info"
       />
     </section>
   );

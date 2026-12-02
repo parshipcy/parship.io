@@ -1,48 +1,19 @@
-import { Icon } from './Icon';
+import { Link } from 'react-router-dom';
+import { projectSlug } from '../data/content';
 import { SpiralCta } from './SpiralCta';
 
-export function ProjectItem({ item, showDetails = false }) {
+export function ProjectItem({ item }) {
   return (
-    <article className="exp proj rv">
-      <div className="exp-main">
-        <div className="exp-body">
-          <h3>
-            {item.title}
-            {item.url ? (
-              <a
-                className="proj-gh"
-                href={item.url}
-                aria-label={`${item.title} on GitHub`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="github" />
-              </a>
-            ) : null}
-          </h3>
+    <article className="proj-card rv">
+      <Link className="proj-card-link" to={`/project/${projectSlug(item)}`}>
+        {item.image ? (
+          <img className="proj-card-img" src={item.image} alt="" />
+        ) : null}
+        <div className="proj-card-copy">
+          <h3>{item.title}</h3>
           {item.description ? <p className="desc">{item.description}</p> : null}
-          {showDetails && item.highlights?.length ? (
-            <ul className="exp-highlights">
-              {item.highlights.map((line, i) => (
-                <li key={line}>
-                  {i === 0 ? (
-                    <>
-                      <span className="proj-tech-label">Technologies used:</span>
-                      {` ${line}`}
-                    </>
-                  ) : (
-                    line
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
-        <div className="meta">
-          {item.period ? <div>{item.period}</div> : null}
-          {item.kind ? <div>{item.kind}</div> : null}
-        </div>
-      </div>
+      </Link>
     </article>
   );
 }
@@ -56,7 +27,7 @@ export function ProjectSection({ items, visible }) {
       <h2 id="h-projects" className="rv">
         Projects
       </h2>
-      <div className="proj-list">
+      <div className="proj-scroller">
         {shown.map((item) => (
           <ProjectItem key={item.title} item={item} />
         ))}

@@ -24,7 +24,7 @@ export function HomePage() {
         <Hero />
         <ExperienceSection items={EXPERIENCE} />
         <OpenSourceSection />
-        <ProjectSection items={PROJECTS} visible={VISIBLE.projects} />
+        <ProjectSection items={PROJECTS} />
         <BlogSection items={BLOGS} visible={VISIBLE.blog} />
         <MailSection />
         <figure className="quote quote--scene rv">

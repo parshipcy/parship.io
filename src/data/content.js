@@ -1,4 +1,7 @@
 import linuxFoundationLogo from '../assets/The Linux Foundation.png';
+import dotcheckImage from '../assets/dotcheck.png';
+import paperliteImage from '../assets/paperlite.png';
+import secureapiImage from '../assets/secureapi.png';
 
 const DISCORD_ID = '1320056783334539305';
 
@@ -72,7 +75,11 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     title: 'dotcheck',
+    slug: 'dotcheck',
     description: 'A CLI tool for validating environment configurations.',
+    about:
+      'dotcheck checks that a project .env matches .env.example before CI. It reports missing, empty, and unused keys without printing values, so secrets stay off the log. Optional keys, --strict mode, and a non-zero exit code make it straightforward to run in GitHub Actions.',
+    image: dotcheckImage,
     period: '2026',
     kind: 'Personal',
     url: 'https://github.com/parshipcy/dotcheck',
@@ -85,7 +92,11 @@ export const PROJECTS = [
   },
   {
     title: 'paperlite',
+    slug: 'paperlite',
     description: 'A lightweight real-time collaborative document editor.',
+    about:
+      'paperlite is a real-time collaborative document editor. Several people can edit the same doc over Socket.IO with Quill, share a URL, auto-save to MongoDB, and export to PDF.',
+    image: paperliteImage,
     period: '2026',
     kind: 'Personal',
     url: 'https://github.com/parshipcy/paperlite',
@@ -98,7 +109,11 @@ export const PROJECTS = [
   },
   {
     title: 'secure-api',
+    slug: 'secure-api',
     description: 'An Express REST API with JWT auth and RBAC.',
+    about:
+      'secure-api is an Express REST API with cookie-based JWT sessions and role-based access control. Admin, creator, and visitor roles gate protected book routes for add, update, and delete.',
+    image: secureapiImage,
     period: '2025',
     kind: 'Personal',
     url: 'https://github.com/parshipcy/secure-api',
@@ -108,8 +123,17 @@ export const PROJECTS = [
       'Role-based access for admin, creator, and visitor.',
       'Protected book routes for add, update, and delete.',
     ],
-  }
+  },
 ];
+
+export function projectSlug(item) {
+  return item.slug || item.title.toLowerCase().replace(/\s+/g, '-');
+}
+
+export function getProjectBySlug(slug) {
+  const key = decodeURIComponent(slug || '').toLowerCase();
+  return PROJECTS.find((item) => projectSlug(item) === key) ?? null;
+}
 
 export { BLOGS } from './blogs';
 

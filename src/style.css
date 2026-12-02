@@ -635,53 +635,122 @@ h2 {
 .exp-detail {
   margin: 8px 0 4px 46px;
 }
-.proj-gh {
-  display: inline-flex;
-  flex: none;
-  color: var(--muted);
-  line-height: 0;
-  transition: color var(--fast);
-}
-.proj-gh svg {
-  width: 16px;
-  height: 16px;
-}
-.proj-gh:hover {
-  color: var(--text);
-}
 .proj-tech-label {
   color: var(--text);
 }
-.proj-list {
+.proj-scroller {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin: 0 -2px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.proj-scroller::-webkit-scrollbar {
+  height: 6px;
+}
+.proj-scroller::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+.proj-grid {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
-.proj {
-  padding: 16px 18px;
+.proj-card {
+  flex: 0 0 270px;
+  max-width: 82%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 14px;
+  overflow: hidden;
   background: var(--card);
+  scroll-snap-align: start;
 }
-.proj .exp-main {
-  align-items: flex-start;
-  gap: 16px;
+.proj-grid .proj-card {
+  flex: none;
+  width: 100%;
+  max-width: none;
 }
-.proj .exp-body {
-  flex: 1;
+.proj-card-link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
   min-width: 0;
 }
-.proj h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 18px;
+.proj-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg2);
+}
+.proj-card-copy {
+  padding: 14px 16px 16px;
+}
+.proj-card h3 {
+  font-family: var(--font);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0;
   line-height: 1.3;
 }
-.proj .desc {
-  margin-top: 4px;
+.proj-card .desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
 }
-.proj .meta {
-  padding-top: 3px;
+.proj-card-link:hover h3 {
+  color: var(--accent);
+}
+.proj-detail-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+}
+.proj-detail-meta {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.proj-detail-about {
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.proj-detail-list {
+  margin-top: 18px;
+}
+.proj-detail-gh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  transition: color var(--fast);
+}
+.proj-detail-gh svg {
+  width: 16px;
+  height: 16px;
+  position: relative;
+  top: 1px;
+}
+.proj-detail-gh:hover {
+  color: var(--accent);
 }
 .exp .program,
 .exp .role,
@@ -1561,6 +1630,9 @@ html.palette-open .skip {
 }
 
 @media (max-width: 640px) {
+  .proj-grid {
+    grid-template-columns: 1fr;
+  }
   .nav-in {
     gap: 8px;
   }
@@ -1617,9 +1689,6 @@ html.palette-open .skip {
   }
   .read {
     margin-top: 4px;
-  }
-  .proj {
-    padding: 14px 14px;
   }
   .mail-field input,
   .mail-field textarea {
