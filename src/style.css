@@ -588,39 +588,40 @@ h2 {
 .exp {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.exp:last-child {
+  border-bottom: none;
 }
 .exp-main {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 14px;
 }
 .exp-logo {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   flex: none;
   object-fit: contain;
-  border-radius: 8px;
-  background: #fff;
-  padding: 4px;
-  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0;
+  border: none;
+  background: none;
 }
-.exp-body {
+.exp-line {
   flex: 1;
   min-width: 0;
-}
-.exp h3 {
   font-family: var(--font);
   font-style: normal;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: normal;
-  font-size: 18px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.exp-detail {
+  margin: 8px 0 4px 46px;
 }
 .proj-gh {
   display: inline-flex;
@@ -702,6 +703,7 @@ h2 {
   color: var(--muted);
   font-size: 14px;
   flex: none;
+  white-space: nowrap;
 }
 .badge {
   display: inline-flex;
@@ -1005,7 +1007,7 @@ h2 {
   bottom: 0;
 }
 .work-sec .spiral-cta {
-  bottom: -36px;
+  bottom: -92px;
 }
 .project-sec .spiral-cta {
   bottom: -80px;
@@ -1512,15 +1514,19 @@ html.palette-open .skip {
   .intro {
     margin-top: 22px;
   }
-  .exp-main,
   .post {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
   }
+  .exp-main {
+    gap: 10px;
+  }
   .exp .meta,
   .page .exp .meta {
-    text-align: left;
+    font-size: 13px;
+  }
+  .exp-detail {
     margin-left: 0;
   }
   .read {
@@ -1602,9 +1608,6 @@ html.palette-open .skip {
 }
 .exp-list .exp {
   width: 100%;
-}
-.page .exp-body {
-  flex: 1 1 auto;
 }
 .page .exp .meta {
   margin-left: auto;

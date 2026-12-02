@@ -1,18 +1,27 @@
 import { SpiralCta } from './SpiralCta';
 
 export function ExpItem({ e, showDetails = false }) {
+  const kind = e.type || e.program;
   return (
     <article className="exp rv">
       <div className="exp-main">
         {e.logo ? (
-          <img className="exp-logo" src={e.logo} alt="" width={40} height={40} />
+          <img className="exp-logo" src={e.logo} alt="" width={32} height={32} />
         ) : null}
-        <div className="exp-body">
-          <h3>{e.company}</h3>
-          {e.program ? <p className="program">{e.program}</p> : null}
-          <p className="role">{e.role}</p>
+        <p className="exp-line">
+          {e.type || e.role}
+          {' – '}
+          {e.company}
+        </p>
+        <div className="meta">{e.period}</div>
+      </div>
+      {showDetails ? (
+        <div className="exp-detail">
+          {e.program && e.program !== kind ? (
+            <p className="program">{e.program}</p>
+          ) : null}
           {e.description ? <p className="desc">{e.description}</p> : null}
-          {showDetails && e.url ? (
+          {e.url ? (
             <a
               className="exp-drop-link"
               href={e.url}
@@ -22,7 +31,7 @@ export function ExpItem({ e, showDetails = false }) {
               View program
             </a>
           ) : null}
-          {showDetails && e.highlights?.length ? (
+          {e.highlights?.length ? (
             <ul className="exp-highlights">
               {e.highlights.map((item) => {
                 if (typeof item === 'string') {
@@ -47,11 +56,7 @@ export function ExpItem({ e, showDetails = false }) {
             </ul>
           ) : null}
         </div>
-        <div className="meta">
-          <div>{e.period}</div>
-          <div>{e.location}</div>
-        </div>
-      </div>
+      ) : null}
     </article>
   );
 }
