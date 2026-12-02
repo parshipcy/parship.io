@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { reduced } from '../utils/motion';
 
-const FOLLOW = 0.016;
-const MAX_SPEED = 0.85;
+const FOLLOW = 0.045;
+const MAX_SPEED = 2;
 const EDGE_PAD = 6;
 const MARGIN_X = 12;
 const MARGIN_Y = 10;
