@@ -381,7 +381,7 @@ kbd {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
-.hero > :not(.hero-bg):not(.spiral-cta) {
+.hero > :not(.hero-bg) {
   position: relative;
   z-index: 1;
 }
@@ -497,6 +497,29 @@ h1 {
 .socials a:hover {
   color: var(--text);
   transform: translateY(-2px);
+}
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  transition: color var(--fast);
+}
+.resume-link svg {
+  position: relative;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.22s var(--ease);
+}
+.resume-link:hover {
+  color: var(--accent);
+}
+.resume-link:hover svg {
+  transform: translate(3px, -3px);
 }
 .stg {
   opacity: 0;
@@ -1009,11 +1032,6 @@ h2 {
   margin-top: 28px;
 }
 
-.hero .spiral-cta {
-  position: absolute;
-  top: 50px;
-  z-index: 1;
-}
 .blog-sec,
 .project-sec,
 .oss-sec,
@@ -1697,6 +1715,19 @@ html.palette-open .skip {
   font-size: 15px;
   line-height: 1.5;
   max-width: 36em;
+}
+.resume-page {
+  display: flex;
+  flex-direction: column;
+}
+.resume-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--nav-h) - 220px);
+  min-height: 560px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg2);
 }
 .oss-repo {
   margin-bottom: 40px;

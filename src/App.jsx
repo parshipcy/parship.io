@@ -6,6 +6,7 @@ import { ExperiencePage } from './pages/ExperiencePage';
 import { HomePage } from './pages/HomePage';
 import { OssPage } from './pages/OssPage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { ResumePage } from './pages/ResumePage';
 import { HOME_SECTION_PATH_REDIRECTS } from './utils/homeSectionNav';
 import './style.css';
 
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/resume" element={<ResumePage />} />
         <Route path="*" element={<ErrorPage />} />
       </Routes>
     </BrowserRouter>

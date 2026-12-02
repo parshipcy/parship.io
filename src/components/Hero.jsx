@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom';
 import appleMusicLogo from '../assets/apple-music.png';
 import floatingCatGif from '../assets/floating-cat.gif';
 import { CONFIG } from '../data/content';
 import { useLanyardListening } from '../hooks/useLanyardListening';
 import { Avatar } from './Avatar';
+import { Icon } from './Icon';
 import { SocialLink } from './SocialLinks';
-import { SpiralCta } from './SpiralCta';
 
 export function Hero() {
   const { live, track } = useLanyardListening(CONFIG.discordId);
@@ -49,13 +50,10 @@ export function Hero() {
           <SocialLink key={s.id} social={s} />
         ))}
       </div>
-      <SpiralCta
-        href={CONFIG.resumeUrl}
-        side="left"
-        id="resume"
-        lead="Need my resume?"
-        action="view it"
-      />
+      <Link className="resume-link stg" to="/resume">
+        Resume
+        <Icon name="arrowUpRight" />
+      </Link>
     </section>
   );
 }

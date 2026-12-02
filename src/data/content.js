@@ -14,8 +14,6 @@ export const CONFIG = {
     by: '- Alan Watts',
   },
   githubUsername: 'parshipcy',
-  resumeUrl:
-    'https://drive.google.com/file/d/1z1M_U7eO0KBqjcc6IK5aBjQcTtzgjqWB/view?usp=sharing',
   socials: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/parshipcy' },
     {
