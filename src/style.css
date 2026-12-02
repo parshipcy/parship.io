@@ -455,7 +455,7 @@ h1 {
   flex-wrap: wrap;
 }
 .intro {
-  margin-top: 30px;
+  margin-top: 16px;
 }
 .listening {
   margin-top: 12px;
@@ -1512,7 +1512,7 @@ html.palette-open .skip {
     font-size: 22px;
   }
   .intro {
-    margin-top: 22px;
+    margin-top: 12px;
   }
   .post {
     flex-direction: column;
